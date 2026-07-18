@@ -1,0 +1,23 @@
+services:
+  - type: worker
+    name: veil-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: TELEGRAM_TOKEN
+        value: 8705626893:AAHXcx-fRZhInFjp4s7BE5JEZFEaXalXZMw
+      - key: RELAY_URL
+        value: https://victoria-ws-relay.onrender.com
+      - key: RELAY_TOKEN
+        value: 3Y_4k94TW7M3QcCij3Az-iqgCOeS8ankf5Gmv0LkER4
+      - key: DB_PATH
+        value: /data/veil.db
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_API_BASE
+        sync: false
+    disk:
+      name: veil-data
+      mountPath: /data
+      sizeGB: 1
